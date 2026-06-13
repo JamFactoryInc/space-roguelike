@@ -1,0 +1,77 @@
+[gd_scene load_steps=3 format=3 uid="uid://byjt3iobyaelj"]
+
+[ext_resource type="PackedScene" uid="uid://duc0u4atfrqmn" path="res://ui.tscn" id="1_rlea5"]
+[ext_resource type="Script" path="res://Src/Singletons/UiElements/DebugWindow.cs" id="4_5sqbp"]
+
+[node name="Space" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.000470701
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Ui" parent="." instance=ExtResource("1_rlea5")]
+layout_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="Ui"]
+anchor_mode = 0
+
+[node name="DebugWindow" type="Window" parent="."]
+auto_translate_mode = 1
+title = "Debug"
+initial_position = 1
+size = Vector2i(325, 100)
+exclusive = true
+always_on_top = true
+
+[node name="Control" type="Control" parent="DebugWindow"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("4_5sqbp")
+
+[node name="MarginContainer" type="MarginContainer" parent="DebugWindow/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="DebugWindow/Control/MarginContainer"]
+layout_mode = 2
+columns = 2
+
+[node name="Actions" type="VBoxContainer" parent="DebugWindow/Control/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="WinButton" type="Button" parent="DebugWindow/Control/MarginContainer/GridContainer/Actions"]
+layout_mode = 2
+text = "Win"
+
+[node name="LoseButton" type="Button" parent="DebugWindow/Control/MarginContainer/GridContainer/Actions"]
+layout_mode = 2
+text = "Lose"
+
+[node name="InfoContainer" type="MarginContainer" parent="DebugWindow/Control/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Info" type="VBoxContainer" parent="DebugWindow/Control/MarginContainer/GridContainer/InfoContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StateLabel" type="Label" parent="DebugWindow/Control/MarginContainer/GridContainer/InfoContainer/Info"]
+layout_mode = 2
+text = "State"

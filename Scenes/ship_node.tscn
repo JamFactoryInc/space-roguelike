@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://cd2xsc000oiuq"]
+
+[ext_resource type="Shader" path="res://parallax_3d.gdshader" id="1_e0op4"]
+[ext_resource type="CompressedTexture2DArray" uid="uid://d2fxq5fethxgk" path="res://Assets/Sprites/Ship/corvette.png" id="2_033t0"]
+[ext_resource type="Script" path="res://Src/Ships/ShipNode.cs" id="3_p2lpi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o38qi"]
+render_priority = 0
+shader = ExtResource("1_e0op4")
+shader_parameter/rotation = null
+shader_parameter/roll = null
+shader_parameter/depthOffset = 0.0
+shader_parameter/lateralOffset = 0.0
+shader_parameter/heightScale = 1.0
+shader_parameter/textureLayers = ExtResource("2_033t0")
+shader_parameter/aaShipLayers = ExtResource("2_033t0")
+
+[sub_resource type="QuadMesh" id="QuadMesh_2vaup"]
+
+[node name="Ship" type="MeshInstance3D"]
+material_override = SubResource("ShaderMaterial_o38qi")
+gi_mode = 0
+mesh = SubResource("QuadMesh_2vaup")
+script = ExtResource("3_p2lpi")

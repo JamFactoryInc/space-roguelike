@@ -1,0 +1,26 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://d2fxq5fethxgk"
+path="res://.godot/imported/corvette.png-215ce330c84476fccc0e87b2b3fe3af3.ctexarray"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://Assets/Sprites/Ship/corvette.png"
+dest_files=["res://.godot/imported/corvette.png-215ce330c84476fccc0e87b2b3fe3af3.ctexarray"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=3

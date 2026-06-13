@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://cttbu4jwq8s41"]
+
+[ext_resource type="Shader" path="res://parallax_3d.gdshader" id="1_a5wp3"]
+[ext_resource type="Script" path="res://Src/Weapons/WeaponNode.cs" id="1_ay6mp"]
+[ext_resource type="CompressedTexture2DArray" uid="uid://c8w4norint7x3" path="res://Assets/Sprites/Weapon/gun.png" id="2_1c0fb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5nudc"]
+render_priority = 0
+shader = ExtResource("1_a5wp3")
+shader_parameter/rotation = 0.0
+shader_parameter/roll = -0.19
+shader_parameter/depthOffset = 0.0
+shader_parameter/lateralOffset = 0.105
+shader_parameter/heightScale = 1.0
+shader_parameter/textureLayers = ExtResource("2_1c0fb")
+shader_parameter/aaShipLayers = ExtResource("2_1c0fb")
+
+[sub_resource type="QuadMesh" id="QuadMesh_2vaup"]
+
+[node name="Weapon" type="MeshInstance3D"]
+material_override = SubResource("ShaderMaterial_5nudc")
+gi_mode = 0
+mesh = SubResource("QuadMesh_2vaup")
+script = ExtResource("1_ay6mp")

@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://dufvjiah2tlpi"]
+
+[ext_resource type="Shader" path="res://ship_parallax.gdshader" id="1_ir8ln"]
+[ext_resource type="Texture2D" uid="uid://d2fxq5fethxgk" path="res://Assets/Sprites/Ship/corvette.png" id="2_3a0f0"]
+[ext_resource type="CompressedTexture2DArray" uid="uid://d1wwrtunrgff7" path="res://Assets/Sprites/Ship/corvette_array.png" id="2_jney8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ru7al"]
+shader = ExtResource("1_ir8ln")
+shader_parameter/layerCount = null
+shader_parameter/roll = 0.505
+shader_parameter/weaponCount = 1
+shader_parameter/weaponData = null
+shader_parameter/shipLayers = ExtResource("2_jney8")
+shader_parameter/weaponTextures = ExtResource("2_jney8")
+
+[sub_resource type="QuadMesh" id="QuadMesh_v6cwo"]
+size = Vector2(1, -1)
+
+[node name="CombatShip" type="MeshInstance2D"]
+texture_filter = 5
+texture_repeat = 2
+material = SubResource("ShaderMaterial_ru7al")
+scale = Vector2(64, 64)
+mesh = SubResource("QuadMesh_v6cwo")
+texture = ExtResource("2_3a0f0")
+
+[node name="Flames" type="Node2D" parent="."]
+
+[node name="Guns" type="Node2D" parent="."]

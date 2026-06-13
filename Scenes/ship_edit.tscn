@@ -1,0 +1,125 @@
+[gd_scene load_steps=8 format=3 uid="uid://bt13hxvjtlqev"]
+
+[ext_resource type="Script" path="res://Src/Singletons/UiElements/ShipDisplay.cs" id="1_31k6o"]
+[ext_resource type="PackedScene" uid="uid://f7n4yrhqj3ui" path="res://Scenes/select_item.tscn" id="1_x22ig"]
+[ext_resource type="Script" path="res://Src/Singletons/Root3d.cs" id="2_uyfyn"]
+[ext_resource type="Shader" path="res://projectile_instance.gdshader" id="3_h7sks"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f1e5r"]
+render_priority = 0
+shader = ExtResource("3_h7sks")
+
+[sub_resource type="QuadMesh" id="QuadMesh_2bkqy"]
+material = SubResource("ShaderMaterial_f1e5r")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jll2f"]
+viewport_path = NodePath("SubViewport")
+
+[node name="ShipEdit" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+render_target_update_mode = 4
+script = ExtResource("1_31k6o")
+
+[node name="Root3D" type="Node3D" parent="SubViewport"]
+script = ExtResource("2_uyfyn")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport/Root3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+keep_aspect = 0
+projection = 1
+size = 2.0
+
+[node name="ProjectileMesh" type="MeshInstance3D" parent="SubViewport/Root3D"]
+visible = false
+mesh = SubResource("QuadMesh_2bkqy")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShipDisplay" type="TextureRect" parent="MarginContainer/VBoxContainer/Panel"]
+process_priority = -1
+layout_mode = 2
+texture = SubResource("ViewportTexture_jll2f")
+expand_mode = 1
+
+[node name="PartsSelect" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PartsSelect"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer"]
+custom_minimum_size = Vector2(600, 50)
+layout_mode = 2
+
+[node name="ViewLeft" type="Button" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+text = "<"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 2
+vertical_scroll_mode = 0
+
+[node name="Parts" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer"]
+custom_minimum_size = Vector2(600, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="SelectItem" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+layout_mode = 2
+
+[node name="SelectItem2" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+layout_mode = 2
+
+[node name="SelectItem3" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+layout_mode = 2
+
+[node name="SelectItem4" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+layout_mode = 2
+
+[node name="SelectItem5" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+layout_mode = 2
+
+[node name="SelectItem6" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+layout_mode = 2
+
+[node name="SelectItem7" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+layout_mode = 2
+
+[node name="SelectItem8" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+layout_mode = 2
+
+[node name="SelectItem9" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+layout_mode = 2
+
+[node name="SelectItem10" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer/ScrollContainer/Parts" instance=ExtResource("1_x22ig")]
+visible = false
+layout_mode = 2
+
+[node name="ViewRight" type="Button" parent="MarginContainer/VBoxContainer/PartsSelect/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+text = ">"

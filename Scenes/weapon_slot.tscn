@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dv65us8wghrcn"]
+
+[ext_resource type="Script" path="res://Src/Weapons/WeaponSlotNode.cs" id="1_ic4p3"]
+
+[node name="WeaponSlot" type="Node2D"]
+script = ExtResource("1_ic4p3")

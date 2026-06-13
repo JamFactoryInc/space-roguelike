@@ -1,0 +1,154 @@
+[gd_scene load_steps=9 format=3 uid="uid://duc0u4atfrqmn"]
+
+[ext_resource type="Script" path="res://Src/Singletons/UiElements/Ui.cs" id="1_xke8k"]
+[ext_resource type="Texture2D" uid="uid://q82cipy4sg5f" path="res://icon.svg" id="2_nboin"]
+[ext_resource type="Script" path="res://Src/Singletons/UiElements/InfoBar.cs" id="2_qudbl"]
+[ext_resource type="Script" path="res://Src/Singletons/UiElements/LaunchScreen.cs" id="4_omogu"]
+[ext_resource type="PackedScene" uid="uid://cly4ljr72b7ti" path="res://Scenes/homeworld.tscn" id="4_ymw2j"]
+[ext_resource type="PackedScene" uid="uid://d4faqaxcr8chb" path="res://Scenes/between_levels.tscn" id="5_ltqtp"]
+[ext_resource type="PackedScene" uid="uid://cogjhyv1j7nr6" path="res://Scenes/station.tscn" id="6_g7vam"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bxrjp"]
+font_size = 81
+
+[node name="Ui" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_xke8k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InfoBar" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+script = ExtResource("2_qudbl")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/InfoBar"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/InfoBar/MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/InfoBar/MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="MoneyDisplay" type="HBoxContainer" parent="VBoxContainer/InfoBar/MarginContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/InfoBar/MarginContainer/HBoxContainer/MarginContainer/MoneyDisplay"]
+layout_mode = 2
+texture = ExtResource("2_nboin")
+expand_mode = 3
+
+[node name="MoneyLabel" type="Label" parent="VBoxContainer/InfoBar/MarginContainer/HBoxContainer/MarginContainer/MoneyDisplay"]
+layout_mode = 2
+text = "Stuff"
+
+[node name="UiContainer" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Homeworld" parent="VBoxContainer/UiContainer" instance=ExtResource("4_ymw2j")]
+layout_mode = 1
+
+[node name="BetweenLevels" parent="VBoxContainer/UiContainer" instance=ExtResource("5_ltqtp")]
+layout_mode = 1
+
+[node name="Station" parent="VBoxContainer/UiContainer" instance=ExtResource("6_g7vam")]
+layout_mode = 1
+
+[node name="LaunchScreen" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_omogu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LaunchScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 185.0
+offset_top = 117.0
+offset_right = -185.0
+offset_bottom = -117.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="LaunchScreen/VBoxContainer"]
+layout_mode = 2
+text = "Text"
+label_settings = SubResource("LabelSettings_bxrjp")
+horizontal_alignment = 1
+
+[node name="MainMenu" type="PanelContainer" parent="LaunchScreen/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="LaunchScreen/VBoxContainer/MainMenu"]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 7.04
+columns = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer/GridContainer/MarginContainer"]
+layout_mode = 2
+text = "Play"
+icon_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer/GridContainer/MarginContainer/PlayButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MoreButton" type="Button" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer/GridContainer/MarginContainer2"]
+layout_mode = 2
+text = "More"
+
+[node name="MarginContainer3" type="MarginContainer" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ExitButton" type="Button" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer/GridContainer/MarginContainer3"]
+layout_mode = 2
+text = "Exit"
+
+[node name="MarginContainer4" type="MarginContainer" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SettingsButton" type="Button" parent="LaunchScreen/VBoxContainer/MainMenu/MarginContainer/GridContainer/MarginContainer4"]
+layout_mode = 2
+text = "Settings"

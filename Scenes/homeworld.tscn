@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3 uid="uid://cly4ljr72b7ti"]
+
+[ext_resource type="Script" path="res://Src/Singletons/UiElements/Homeworld.cs" id="1_876mh"]
+[ext_resource type="PackedScene" uid="uid://bt13hxvjtlqev" path="res://Scenes/ship_edit.tscn" id="2_kdm8w"]
+
+[node name="Homeworld" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_876mh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+text = "Homeworld"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RunConfig" type="PanelContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/RunConfig"]
+layout_mode = 2
+
+[node name="ShipSelect" type="MarginContainer" parent="VBoxContainer/HBoxContainer/RunConfig/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShipEdit" parent="VBoxContainer/HBoxContainer/RunConfig/VBoxContainer/ShipSelect" instance=ExtResource("2_kdm8w")]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/RunConfig/VBoxContainer"]
+layout_mode = 2
+
+[node name="EmbarkButton" type="Button" parent="VBoxContainer/HBoxContainer/RunConfig/VBoxContainer/MarginContainer"]
+layout_mode = 2
+text = "Embark"

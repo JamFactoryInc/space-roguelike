@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://b4s5aetgjc8m7"]
+
+[ext_resource type="PackedScene" uid="uid://cd2xsc000oiuq" path="res://Scenes/ship_node.tscn" id="1_btqqv"]
+[ext_resource type="PackedScene" uid="uid://cttbu4jwq8s41" path="res://Scenes/weapon.tscn" id="3_gn0rh"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_0smp1"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_hu3vx"]
+instance_count = 1
+visible_instance_count = 1
+mesh = SubResource("QuadMesh_0smp1")
+buffer = PackedFloat32Array(0.644, -0.765, 0, 0, 0.765, 0.644, 0, 0)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Ship" parent="." instance=ExtResource("1_btqqv")]
+visible = false
+
+[node name="Weapon" parent="." instance=ExtResource("3_gn0rh")]
+visible = false
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 1, 0)
+light_color = Color(0.873653, 0.912781, 0.871934, 1)
+directional_shadow_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+projection = 1
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_hu3vx")

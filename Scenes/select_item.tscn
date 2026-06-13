@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3 uid="uid://f7n4yrhqj3ui"]
+
+[ext_resource type="Texture2D" uid="uid://q82cipy4sg5f" path="res://icon.svg" id="1_aysdn"]
+
+[node name="SelectItem" type="PanelContainer"]
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -47.5
+offset_right = 600.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="Image" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="Image"]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("1_aysdn")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="Labels" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Labels"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="LeftDisplay" type="PanelContainer" parent="Labels/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Labels/HBoxContainer/LeftDisplay"]
+layout_mode = 2
+text = "Left"
+horizontal_alignment = 1
+
+[node name="RightDisplay" type="PanelContainer" parent="Labels/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Labels/HBoxContainer/RightDisplay"]
+layout_mode = 2
+text = "Right"
+horizontal_alignment = 1

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxs0e770sma8r"]
+
+[ext_resource type="Script" path="res://Src/Battle/Battle.cs" id="1_vwtui"]
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_vwtui")

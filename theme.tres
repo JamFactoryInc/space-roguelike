@@ -1,0 +1,10 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://2o1fngptp463"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8lbdx"]
+
+[resource]
+HScrollBar/styles/grabber = SubResource("StyleBoxEmpty_8lbdx")
+MarginContainer/constants/margin_bottom = 10
+MarginContainer/constants/margin_left = 10
+MarginContainer/constants/margin_right = 10
+MarginContainer/constants/margin_top = 10
