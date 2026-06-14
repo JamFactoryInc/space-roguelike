@@ -8,11 +8,15 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Space Roguelike"
 run/main_scene="res://Scenes/game.tscn"
-config/features=PackedStringArray("4.3", "C#", "Mobile")
+config/features=PackedStringArray("4.7", "C#", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -29,6 +33,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Space Roguelike"
+
+[filesystem]
+
+import/blender/enabled=false
 
 [gui]
 
